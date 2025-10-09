@@ -50,7 +50,7 @@ public class LoginPage {
         ((JavascriptExecutor)driver)
                 .executeScript("arguments[0].scrollIntoView();", driver.findElement(passwordRecoveryLink));
         driver.findElement(passwordRecoveryLink).click();
-        return  new PasswordRecoveryPage(driver);
+        return new PasswordRecoveryPage(driver);
     }
 
     @Step("Entering email in Email Field")
@@ -64,10 +64,11 @@ public class LoginPage {
     }
 
     @Step("Click on Login Button")
-    public void clickOnLoginButton() {
+    public MainPage clickOnLoginButtonOpenMainPage() {
         ((JavascriptExecutor)driver)
                 .executeScript("arguments[0].scrollIntoView();", driver.findElement(loginButton));
         driver.findElement(loginButton).click();
+        return new MainPage(driver);
     }
 
 }

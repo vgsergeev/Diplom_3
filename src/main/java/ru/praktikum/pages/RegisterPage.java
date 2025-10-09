@@ -29,31 +29,36 @@ public class RegisterPage {
 
     @Step("Entering name in Name Field")
     public void sendKeysName(String name) {
+        wait.until(ExpectedConditions.visibilityOf(driver.findElement(nameField)));
         driver.findElement(nameField).sendKeys(name);
     }
 
     @Step("Entering email in Email Field")
     public void sendKeysEmail(String email) {
+        wait.until(ExpectedConditions.visibilityOf(driver.findElement(emailField)));
         driver.findElement(emailField).sendKeys(email);
     }
 
     @Step("Entering password in Password Field")
     public void sendKeysPassword(String password) {
+        wait.until(ExpectedConditions.visibilityOf(driver.findElement(passwordField)));
         driver.findElement(passwordField).sendKeys(password);
     }
 
     @Step("Click on Register Button")
-    public void clickOnRegisterButton() {
+    public LoginPage clickOnRegisterButton() {
         ((JavascriptExecutor)driver)
                 .executeScript("arguments[0].scrollIntoView();", driver.findElement(registerButton));
         driver.findElement(registerButton).click();
+        return new LoginPage(driver);
     }
 
     @Step("Click on Sign In Link at the page bottom and open Login Page")
-    public void clickOnSignInLinkOpenLoginPage() {
+    public LoginPage clickOnSignInLinkOpenLoginPage() {
         ((JavascriptExecutor)driver)
                 .executeScript("arguments[0].scrollIntoView();", driver.findElement(signInLink));
         driver.findElement(signInLink).click();
+        return new LoginPage(driver);
     }
 
     @Step("Check invalid password error message")

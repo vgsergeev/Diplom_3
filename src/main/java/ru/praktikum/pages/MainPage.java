@@ -51,8 +51,9 @@ public class MainPage {
     }
 
     @Step("Open Login Page via Personal Account Button")
-    public void clickOnPersonalAccountButtonOpenLoginPage() {
+    public LoginPage clickOnPersonalAccountButtonOpenLoginPage() {
         driver.findElement(personalAccountHeaderButton).click();
+        return new LoginPage(driver);
     }
 
     @Step("Open Login Page via Sign In Button")

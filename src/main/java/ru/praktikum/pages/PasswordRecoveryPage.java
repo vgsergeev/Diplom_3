@@ -16,10 +16,11 @@ public class PasswordRecoveryPage {
     private final By signInLink = By.cssSelector(".Auth_link__1fOlj[href='/login']");
 
     @Step("Click on Sign In Link at the page bottom and open Login Page")
-    public void clickOnSignInLinkOpenLoginPage() {
+    public LoginPage clickOnSignInLinkOpenLoginPage() {
         ((JavascriptExecutor)driver)
                 .executeScript("arguments[0].scrollIntoView();", driver.findElement(signInLink));
         driver.findElement(signInLink).click();
+        return new LoginPage(driver);
     }
 
 }
