@@ -12,7 +12,7 @@ public class ApiMethods {
     public static void createUser(UserPojo userPojo) {
         RestAssured.given()
                 .contentType(ContentType.JSON)
-                .baseUri(HOST)
+                .baseUri(BASE_URL)
                 .body(userPojo)
                 .when()
                 .post(CREATE_USER_ENDPOINT)
@@ -23,7 +23,7 @@ public class ApiMethods {
     public static ValidatableResponse loginUser(UserPojo userPojo) {
         return RestAssured.given()
                 .contentType(ContentType.JSON)
-                .baseUri(HOST)
+                .baseUri(BASE_URL)
                 .body(userPojo)
                 .when()
                 .post(LOGIN_USER_ENDPOINT)
@@ -34,7 +34,7 @@ public class ApiMethods {
     public static ValidatableResponse deleteUser(UserPojo userPojo) {
         return RestAssured.given()
                 .contentType(ContentType.JSON)
-                .baseUri(HOST)
+                .baseUri(BASE_URL)
                 .header("Authorization", userPojo.getAccessToken())
                 .when()
                 .delete(STATUS_USER_ENDPOINT)
