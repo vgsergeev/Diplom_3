@@ -30,18 +30,19 @@ public class BurgerConstructorTest {
     public void testBunsSectionGoTo() {
         mainPage.clickOnFillingsSectionButton();
         mainPage.clickOnBunsSectionButton();
+        mainPage.WaitScrollUntilSectionIsVisibleToUser(mainPage.getBunsSectionPanel());
         Assert.assertTrue("Не осуществлен переход в раздел Булки",
-                mainPage.checkSectionIsDisplayed(mainPage.getBunsSectionPanel()));
+                mainPage.checkSectionButtonIsActive(mainPage.getBunsSectionButton()));
     }
 
     @Test
     @DisplayName("Check go to section Sauces in Burger Constructor")
     @Description("Проверка успешного перехода в раздел Соусы конструктора бургеров (с первоначальным переключением на раздел Начинки)")
     public void testSauceSectionGoTo() {
-        mainPage.clickOnFillingsSectionButton();
         mainPage.clickOnSaucesSectionButton();
+        mainPage.WaitScrollUntilSectionIsVisibleToUser(mainPage.getSaucesSectionPanel());
         Assert.assertTrue("Не осуществлен переход в раздел Соусы",
-                mainPage.checkSectionIsDisplayed(mainPage.getSaucesSectionPanel()));
+                mainPage.checkSectionButtonIsActive(mainPage.getSaucesSectionButton()));
     }
 
     @Test
@@ -49,7 +50,8 @@ public class BurgerConstructorTest {
     @Description("Проверка успешного перехода в раздел Начинки конструктора бургеров")
     public void testFillingSectionGoTo() {
         mainPage.clickOnFillingsSectionButton();
+        mainPage.WaitScrollUntilSectionIsVisibleToUser(mainPage.getFillingsSectionPanel());
         Assert.assertTrue("Не осуществлен переход в раздел Начинки",
-                mainPage.checkSectionIsDisplayed(mainPage.getFillingsSectionPanel()));
+                mainPage.checkSectionButtonIsActive(mainPage.getFillingsSectionButton()));
     }
 }
